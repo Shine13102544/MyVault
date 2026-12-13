@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MyVault</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/vendor/qrcode.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+  <div id="offlineBar" class="offline-bar hidden" role="status"><span data-icon="wifioff" data-size="16"></span> ออฟไลน์อยู่ ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อซิงก์ข้อมูล</div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <main id="authView" class="auth-shell hidden">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <ol id="authSteps" class="steps" aria-label="ขั้นตอนเข้าใช้งาน"></ol>
+      <div class="brand-lg"><span class="brand-mark" data-icon="lock" data-size="22"></span><h1 id="authTitle">MyVault</h1></div>
+      <p class="muted">เข้าสู่ระบบเพื่อไปยัง Vault ของคุณ</p>
+      <form id="loginForm" class="stack">
+        <div class="field"><label for="loginEmail">อีเมล</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="loginPassword">รหัสผ่านเข้าสู่ระบบ</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+        <button id="loginBtn" class="btn btn-primary btn-block" type="submit">เข้าสู่ระบบ</button>
+      </form>
+      <form id="twoFaForm" class="stack hidden">
+        <button id="passkeyLoginBtn" class="btn btn-primary btn-block hidden" type="button">ยืนยันด้วย Passkey</button>
+        <div id="twoFaDivider" class="divider hidden">หรือ</div>
+        <div id="twoFaTotp" class="stack">
+          <div class="field"><label for="twoFaCode">รหัสยืนยัน 6 หลัก</label>
+            <input id="twoFaCode" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="24">
+            <p class="field-hint">เปิดแอป Authenticator หรือใช้รหัสสำรอง (รูปแบบ abcde-12345)</p></div>
+          <button id="twoFaBtn" class="btn btn-primary btn-block" type="submit">ยืนยัน</button>
+        </div>
+        <button id="twoFaBack" class="btn btn-ghost btn-block" type="button">กลับ</button>
+      </form>
+      <div id="authError" class="form-error hidden" role="alert"></div>
+    </section>
+  </main>
+
+  <main id="unlockView" class="auth-shell hidden">
+    <section class="auth-card" aria-labelledby="unlockTitle">
+      <ol id="unlockSteps" class="steps" aria-label="ขั้นตอนเข้าใช้งาน"></ol>
+      <div id="lockArt" class="lock-art" aria-hidden="true"><span class="lock-closed" data-icon="lock" data-size="40"></span><span class="lock-open" data-icon="unlock" data-size="40"></span></div>
+      <h1 id="unlockTitle" class="center-text">ปลดล็อก Vault</h1>
+      <p class="muted center-text">บัญชี <strong id="unlockUser"></strong></p>
+      <form id="unlockForm" class="stack">
+        <div class="field"><label for="unlockPassword">Master Password</label><input id="unlockPassword" type="password" autocomplete="off" required>
+          <p class="field-hint">ไม่ถูกส่งออกจากอุปกรณ์นี้ การปลดล็อกอาจใช้เวลาสองสามวินาทีบนมือถือ</p></div>
+        <button id="unlockBtn" class="btn btn-primary btn-block" type="submit">ปลดล็อก</button>
+      </form>
+      <div id="passkeyUnlockWrap" class="unlock-alt hidden"><div class="divider">หรือ</div><button id="passkeyUnlockBtn" class="btn btn-secondary btn-block" type="button">ปลดล็อกด้วย Passkey</button></div>
+      <p id="offlineNote" class="muted center-text hidden">โหมดออฟไลน์ เปิดอ่านสำเนาที่เข้ารหัสไว้ในเครื่องนี้ได้เท่านั้น</p>
+      <div id="unlockError" class="form-error hidden" role="alert"></div>
+      <div class="auth-links"><button id="forgotBtn" class="btn btn-ghost" type="button">ลืม Master Password</button><button id="unlockLogout" class="btn btn-ghost" type="button">ออกจากระบบ</button></div>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <nav class="sidebar" aria-label="เมนูหลัก">
+      <div class="brand"><span class="brand-mark" data-icon="lock" data-size="18"></span><span class="brand-name">MyVault</span></div>
+      <div class="nav">
+        <button class="nav-btn" data-route="vault" type="button"><span data-icon="key"></span><span class="nav-label">คลัง</span></button>
+        <button class="nav-btn" data-route="platforms" type="button"><span data-icon="folder"></span><span class="nav-label">แพลตฟอร์ม</span></button>
+        <button class="nav-btn" data-route="security" type="button"><span data-icon="shield-check"></span><span class="nav-label">ปลอดภัย</span></button>
+        <button class="nav-btn" data-route="generator" type="button"><span data-icon="dice"></span><span class="nav-label">สร้างรหัส</span></button>
+        <button class="nav-btn" data-route="trash" type="button"><span data-icon="trash"></span><span class="nav-label">ถังขยะ</span></button>
+        <button class="nav-btn" data-route="settings" type="button"><span data-icon="sliders"></span><span class="nav-label">ตั้งค่า</span></button>
+      </div>
+    </nav>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="brand brand-mobile"><span class="brand-mark" data-icon="lock" data-size="16"></span><span class="brand-name">MyVault</span></div>
+        <button id="paletteBtn" class="palette-trigger" type="button" aria-label="ค้นหาและสั่งงาน (Ctrl+K)"><span data-icon="search" data-size="16"></span><span class="palette-trigger-text">ค้นหาหรือสั่งงาน</span><kbd>Ctrl K</kbd></button>
+        <div class="topbar-actions">
+          <span id="lockTimer" class="lock-timer" title="ล็อกอัตโนมัติเมื่อไม่ได้ใช้งาน"><span data-icon="clock" data-size="14"></span><span id="lockTimerText">5:00</span></span>
+          <button id="themeBtn" class="icon-btn" type="button" aria-label="สลับธีม"></button>
+          <button id="lockBtn" class="icon-btn" type="button" aria-label="ล็อก Vault" title="ล็อก Vault (Ctrl+Shift+L)"><span data-icon="lock" data-size="18"></span></button>
+          <button id="logoutBtn" class="icon-btn" type="button" aria-label="ออกจากระบบ" title="ออกจากระบบ"><span data-icon="logout" data-size="18"></span></button>
+        </div>
+      </header>
+      <div id="readonlyBar" class="readonly-bar hidden" role="status"><span data-icon="wifioff" data-size="16"></span> โหมดออฟไลน์: อ่านอย่างเดียว เชื่อมต่ออินเทอร์เน็ตแล้วโหลดหน้าใหม่เพื่อแก้ไข</div>
+      <main id="content" class="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <noscript><p class="noscript">MyVault ต้องเปิดใช้ JavaScript เพื่อเข้ารหัสข้อมูลในเบราว์เซอร์ของคุณ</p></noscript>
+</body>
+</html>

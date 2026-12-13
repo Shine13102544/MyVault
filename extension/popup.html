@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>MyVault</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><strong>MyVault</strong><span id="status" class="muted"></span><button id="lockBtn" class="link hidden" type="button">ล็อก</button></header>
+  <p id="msg" class="msg hidden" role="alert"></p>
+
+  <section id="setup" class="hidden">
+    <p class="muted">เชื่อมต่อกับเซิร์ฟเวอร์ MyVault ของคุณ สร้างโทเค็นได้ที่ ความปลอดภัย &gt; ส่วนขยายเบราว์เซอร์</p>
+    <label>ที่อยู่เซิร์ฟเวอร์<input id="server" type="url" placeholder="https://vault.example.com" autocomplete="off"></label>
+    <label>โทเค็น<input id="token" type="password" placeholder="mvx_…" autocomplete="off"></label>
+    <button id="saveSetup" type="button">เชื่อมต่อ</button>
+  </section>
+
+  <section id="unlock" class="hidden">
+    <label>Master Password<input id="master" type="password" autocomplete="off"></label>
+    <button id="unlockBtn" type="button">ปลดล็อก</button>
+    <button id="disconnect" class="link" type="button">ตัดการเชื่อมต่อเซิร์ฟเวอร์</button>
+  </section>
+
+  <section id="main" class="hidden">
+    <input id="search" type="search" placeholder="ค้นหา" autocomplete="off">
+    <p id="siteHint" class="muted"></p>
+    <ul id="list"></ul>
+  </section>
+  <script type="module" src="popup.js"></script>
+</body></html>

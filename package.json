@@ -1,0 +1,40 @@
+{
+  "name": "myvault",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal, client-side encrypted password manager",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "setup": "node backend/scripts/create-user.js",
+    "db:init": "node backend/scripts/init-db.js",
+    "gen:pepper": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('hex'))\"",
+    "test": "node --test --test-timeout=60000 tests/*.test.js",
+    "audit": "npm audit --omit=dev",
+    "build:ext": "node scripts/build-extension.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.15",
+    "@simplewebauthn/server": "^13.3.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "hash-wasm": "^4.12.0",
+    "helmet": "^8.1.0",
+    "pino": "^9.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.1.1",
+    "@fontsource/ibm-plex-sans-thai": "^5.1.1",
+    "qrcode-generator": "^1.4.4"
+  },
+  "optionalDependencies": {
+    "@sentry/node": "^11.26.0"
+  }
+}

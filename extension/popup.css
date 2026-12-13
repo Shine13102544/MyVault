@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --bg: #fff; --ink: #14181f; --muted: #566070; --line: #dde1e7; --accent: #0e7c6b; --soft: #e0f2ee; }
+@media (prefers-color-scheme: dark) { :root { --bg: #171b21; --ink: #e8ebef; --muted: #9aa4b2; --line: #2a313b; --accent: #3fc5ae; --soft: #12332d; } }
+* { box-sizing: border-box; }
+body { margin: 0; width: 360px; min-height: 120px; max-height: 560px; overflow: auto; padding: 12px; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, "Noto Sans Thai", sans-serif; }
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; } header .muted { flex: 1; } .hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 13px; } .msg { padding: 8px 10px; border-radius: 8px; background: #fbe6e4; color: #a02a24; font-size: 13px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; margin-bottom: 10px; }
+input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
+#saveSetup, #unlockBtn { width: 100%; background: var(--accent); border-color: var(--accent); color: #fff; }
+button.link { border: 0; background: none; color: var(--muted); padding: 4px; text-decoration: underline; }
+ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; } li.match { border-color: var(--accent); background: var(--soft); }
+.row { display: flex; align-items: center; gap: 6px; } .row .grow { flex: 1; min-width: 0; } .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .actions button { padding: 4px 8px; font-size: 13px; } .actions .fill { background: var(--accent); border-color: var(--accent); color: #fff; }
+.actions button:disabled { opacity: .5; cursor: not-allowed; } .totp { font-family: ui-monospace, monospace; }

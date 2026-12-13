@@ -1,0 +1,12 @@
+services:
+  myvault:
+    build: .
+    restart: unless-stopped
+    env_file: .env          # secrets stay in .env, never baked into the image
+    environment:
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:3000:3000"   # expose through a TLS reverse proxy (Caddy, Nginx, Cloudflare Tunnel)
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
