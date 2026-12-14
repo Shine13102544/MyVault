@@ -3,7 +3,9 @@ import "dotenv/config";
 const PLACEHOLDER = /(replace|change[-_ ]?me|example|your[-_ ]|secret-here|placeholder|password)/i;
 
 export function loadConfig(env = process.env) {
-  const isProd = env.NODE_ENV === "production";
+  // Every Vercel deployment is served over HTTPS behind Vercel's proxy, so it always counts as production.
+  const onVercel = !!env.VERCEL;
+  const isProd = env.NODE_ENV === "production" || onVercel;
   const port = Number(env.PORT || 3000);
   const appOrigin = (env.APP_ORIGIN || `http://localhost:${port}`).replace(/\/+$/, "");
   const trustRaw = env.TRUST_PROXY;

@@ -54,7 +54,7 @@ export async function createApp({ cfg, db, logger, reportError = () => {}, fetch
   const smallJson = express.json({ limit: "256kb" });
   app.use((req, res, next) => (BULK_PATHS.has(req.path) ? next() : smallJson(req, res, next)));
   app.use(cookieParser());
-  app.use("/api", makeCsrfGuard(cfg));
+  app.use("/api", makeCsrfGuard(cfg, logger));
   app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, limit: 600, standardHeaders: "draft-7", legacyHeaders: false, message: { error: "คำขอมากเกินไป กรุณารอสักครู่" } }));
 
   const requireAuth = makeRequireAuth(db, cfg);

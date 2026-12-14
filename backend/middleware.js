@@ -79,12 +79,14 @@ export function makeRequireAuth(db, cfg) {
  * every state-changing request must carry a matching Origin AND our custom header.
  * A missing Origin is rejected (it used to be allowed).
  */
-export function makeCsrfGuard(cfg) {
+export function makeCsrfGuard(cfg, logger) {
   return function csrfGuard(req, res, next) {
     if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
     const origin = req.get("origin");
     if (origin !== cfg.appOrigin || req.get("x-myvault-csrf") !== "1") {
-      return res.status(403).json({ error: "คำขอมาจากแหล่งที่ไม่อนุญาต" });
+      logger?.warn({ got: origin || null, expected: cfg.appOrigin, header: req.get("x-myvault-csrf") === "1" }, "request blocked: Origin does not match APP_ORIGIN");
+      const hint = origin && origin !== cfg.appOrigin ? "ที่อยู่เว็บที่เปิดอยู่ไม่ตรงกับ APP_ORIGIN ที่ตั้งไว้ในเซิร์ฟเวอร์" : "คำขอมาจากแหล่งที่ไม่อนุญาต";
+      return res.status(403).json({ error: hint });
     }
     next();
   };
